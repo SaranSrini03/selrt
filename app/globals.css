@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #f4f4f5;
+  --muted: #141414;
+  --border: rgba(188, 19, 254, 0.35);
+  --card: rgba(18, 18, 22, 0.72);
+  --primary: #bc13fe;
+  --secondary: #0ff0fc;
+  --accent: #ff2d95;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+  --font-heading: var(--font-orbitron);
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(188, 19, 254, 0.12), transparent 42%),
+    radial-gradient(circle at 80% 10%, rgba(15, 240, 252, 0.1), transparent 45%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.neon-glow {
+  box-shadow:
+    0 0 0 1px rgba(188, 19, 254, 0.45),
+    0 0 28px rgba(188, 19, 254, 0.25),
+    0 0 48px rgba(15, 240, 252, 0.08);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header-glass {
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(188, 19, 254, 0.2);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 55s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.product-card-desk {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.product-card-desk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+}
+
+.product-card-desk .rgb-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card-desk:hover .rgb-accent {
+  opacity: 1;
+}
+
+.font-heading {
+  font-family: var(--font-orbitron), system-ui, sans-serif;
 }
